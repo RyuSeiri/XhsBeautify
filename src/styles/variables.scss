@@ -1,0 +1,92 @@
+/**
+ * XhsBeautify — CSS Custom Properties
+ * Mirrors BewlyBewly's variable architecture, adapted for Xiaohongshu.
+ */
+
+:root {
+  // ── Radius ──
+  --xhsb-radius: 14px;
+  --xhsb-radius-sm: 8px;
+  --xhsb-radius-lg: 20px;
+  --xhsb-radius-full: 9999px;
+
+  // ── Theme color (XHS red) ──
+  --xhsb-theme-color: hsl(350 100% 58%); // #ff2442
+  --xhsb-theme-color-10: color-mix(
+    in oklab,
+    var(--xhsb-theme-color),
+    transparent 90%
+  );
+  --xhsb-theme-color-20: color-mix(
+    in oklab,
+    var(--xhsb-theme-color),
+    transparent 80%
+  );
+  --xhsb-theme-color-40: color-mix(
+    in oklab,
+    var(--xhsb-theme-color),
+    transparent 60%
+  );
+  --xhsb-theme-color-60: color-mix(
+    in oklab,
+    var(--xhsb-theme-color),
+    transparent 40%
+  );
+  --xhsb-theme-color-80: color-mix(
+    in oklab,
+    var(--xhsb-theme-color),
+    transparent 20%
+  );
+
+  // ── Shadows ──
+  --xhsb-shadow-1:
+    0 2px 8px -1px rgb(0 0 0 / 0.08), 0 1px 4px -1px rgb(0 0 0 / 0.05);
+  --xhsb-shadow-2:
+    0 8px 24px -4px rgb(0 0 0 / 0.12), 0 2px 8px -2px rgb(0 0 0 / 0.06);
+  --xhsb-shadow-3:
+    0 20px 40px -8px rgb(0 0 0 / 0.14), 0 8px 16px -4px rgb(0 0 0 / 0.08);
+
+  // ── Frosted glass filters (same pattern as BewlyBewly) ──
+  --xhsb-filter-glass-1: blur(16px) saturate(180%);
+  --xhsb-filter-glass-2: blur(28px) saturate(200%);
+
+  // ── Background / surface (light mode) ──
+  --xhsb-bg: #f2f2f7;
+  --xhsb-surface: rgba(255, 255, 255, 0.85);
+  --xhsb-surface-solid: #ffffff;
+  --xhsb-elevated: rgba(255, 255, 255, 0.9);
+
+  // ── Text (light mode) ──
+  --xhsb-text-1: #1a1a1a;
+  --xhsb-text-2: #555563;
+  --xhsb-text-3: #8e8e99;
+
+  // ── Border ──
+  --xhsb-border: rgba(0, 0, 0, 0.08);
+
+  // ── Edge glow (frosted glass highlight edge) ──
+  --xhsb-shadow-edge-glow:
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.36),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.16),
+    inset 0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+// ── Dark mode overrides ──
+html.xhsb-design.dark,
+.dark :root {
+  --xhsb-bg: #0f0f12;
+  --xhsb-surface: rgba(30, 30, 38, 0.85);
+  --xhsb-surface-solid: #1e1e26;
+  --xhsb-elevated: rgba(40, 40, 52, 0.9);
+
+  --xhsb-text-1: #f0f0f0;
+  --xhsb-text-2: #a8a8b8;
+  --xhsb-text-3: #606070;
+
+  --xhsb-border: rgba(255, 255, 255, 0.1);
+
+  --xhsb-shadow-edge-glow:
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.12),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.06),
+    inset 0 0 10px rgba(255, 255, 255, 0.08);
+}

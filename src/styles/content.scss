@@ -1,0 +1,233 @@
+/**
+ * XhsBeautify — Content script styles
+ * Architecture inspired by BewlyBewly:
+ *   - CSS variables in variables.scss
+ *   - All visual styles scoped under html.xhsb-design
+ *   - Dark mode via html.xhsb-dark
+ */
+
+@use "./variables";
+
+// ════════════════════════════════════════════════════════
+//  ALWAYS-ON: Filtered cards (no class gate needed)
+// ════════════════════════════════════════════════════════
+
+// section.note-item[data-xhsb],
+// div.note-item[data-xhsb] {
+//   display: none !important;
+// }
+
+// ════════════════════════════════════════════════════════
+//  html.xhsb-design — scope all beautification here
+//  (set by contentScript/index.ts on page load)
+// ════════════════════════════════════════════════════════
+
+html.xhsb-design {
+  // ── Base / Global ─────────────────────────────────────
+
+  // Smooth custom scrollbar (like BewlyBewly)
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(120, 120, 140, 0.4);
+    border-radius: 20px;
+    transition: background-color 0.2s;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(120, 120, 140, 0.7);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  * {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 120, 140, 0.4) transparent;
+  }
+
+  // ── Fade-in animation for new cards ───────────────────
+
+  @keyframes xhsb-fadein {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // ── Top Navigation / Header ───────────────────────────
+  // Frosted glass navbar (like BewlyBewly's topBar.scss)
+
+  header,
+  .header-container {
+    backdrop-filter: var(--xhsb-filter-glass-1) !important;
+    -webkit-backdrop-filter: var(--xhsb-filter-glass-1) !important;
+    background: var(--xhsb-content) !important;
+    border: 0 !important;
+    transition: box-shadow 0.2s ease !important;
+  }
+
+  .header-container {
+    box-shadow: var(--xhsb-shadow-edge-glow), var(--xhsb-shadow-1) !important;
+  }
+
+  // Search bar
+  [class*="search-input"],
+  .search-bar input,
+  [class*="SearchInput"] {
+    border-radius: var(--xhsb-radius-full) !important;
+    border: 1px solid var(--xhsb-theme-color) !important;
+    // background: var(--xhsb-fill-1) !important;
+
+    &:focus {
+      border-color: var(--xhsb-theme-color) !important;
+      // background: var(--xhsb-surface-solid) !important;
+      box-shadow: 0 0 0 3px var(--xhsb-theme-color-20) !important;
+    }
+  }
+
+  // ── Feed / Layout ─────────────────────────────────────
+
+  [class*="note-list"],
+  [class*="NoteList"],
+  [class*="feed-container"],
+  [class*="feeds-container"] {
+    gap: 14px !important;
+    padding-bottom: 28px !important;
+  }
+
+  // ── Note Detail Page / Modal ──────────────────────────
+
+  [class*="note-detail"],
+  [class*="NoteDetail"] {
+    border-radius: 18px !important;
+    box-shadow: var(--xhsb-shadow-3) !important;
+    overflow: hidden !important;
+  }
+
+  [class*="comment-input"],
+  [class*="CommentInput"],
+  [class*="comment-box"],
+  [class*="CommentBox"] {
+    border-radius: var(--xhsb-radius-full) !important;
+    border: 1.5px solid var(--xhsb-border) !important;
+    transition:
+      border-color 0.18s,
+      box-shadow 0.18s !important;
+
+    &:focus-within {
+      border-color: var(--xhsb-theme-color) !important;
+      box-shadow: 0 0 0 3px var(--xhsb-theme-color-10) !important;
+    }
+  }
+
+  // ── Buttons ───────────────────────────────────────────
+
+  [class*="btn-red"],
+  [class*="primary-btn"],
+  [class*="PrimaryBtn"],
+  button[class*="submit"],
+  button[class*="follow"],
+  button[class*="Follow"] {
+    border-radius: var(--xhsb-radius-full) !important;
+    transition:
+      filter 0.18s,
+      transform 0.14s !important;
+
+    &:hover {
+      filter: brightness(1.07) !important;
+      transform: scale(1.02) !important;
+    }
+
+    &:active {
+      transform: scale(0.96) !important;
+    }
+  }
+
+  // Like / collect — spring bounce on click
+  [class*="like-btn"],
+  [class*="LikeBtn"],
+  [class*="collect-btn"],
+  [class*="CollectBtn"] {
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+
+    &:active {
+      transform: scale(1.32) !important;
+    }
+  }
+
+  // ── User Profile Page ─────────────────────────────────
+
+  [class*="user-info"],
+  [class*="UserInfo"],
+  [class*="user-card"],
+  [class*="UserCard"] {
+    border-radius: var(--xhsb-radius) !important;
+  }
+
+  // ── Tag / Badge ───────────────────────────────────────
+
+  [class*="topic-tag"],
+  [class*="TopicTag"],
+  [class*="hash-tag"],
+  [class*="HashTag"] {
+    border-radius: var(--xhsb-radius-full) !important;
+    transition: background 0.15s !important;
+
+    &:hover {
+      background: var(--xhsb-theme-color-10) !important;
+      color: var(--xhsb-theme-color) !important;
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  CLEAN MODE (toggled by Popup switch)
+// ════════════════════════════════════════════════════════
+
+html.xhsb-clean-mode {
+  // Login / sign-up prompts
+  .login-guide,
+  .download-app,
+  .app-download-banner,
+  [class^="login-guide"],
+  [class^="app-guide"],
+  [class^="download-app"],
+  [class^="login-container"],
+  [class*="login-modal"],
+  [class*="login-mask"],
+  [class*="LoginModal"],
+  [class*="login-wall"],
+  [class*="LoginWall"] {
+    display: none !important;
+  }
+
+  // Floating "open in app" / download overlays
+  .download-app-wrapper,
+  .login-btn-wrapper,
+  .reds-guide,
+  .app-guide-container,
+  .open-app-wrapper,
+  [class*="OpenApp"],
+  [class*="open-app"] {
+    display: none !important;
+  }
+
+  // Notification / promo banners
+  [class*="notice-banner"],
+  [class*="NoticeBanner"],
+  [class*="top-banner"],
+  [class*="TopBanner"] {
+    display: none !important;
+  }
+}

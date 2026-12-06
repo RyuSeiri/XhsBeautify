@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "XhsBeautify Dev",
+  "version": "0.1.0",
+  "description": "美化你的小红书浏览体验 / Beautify your Xiaohongshu experience",
+  "action": {
+    "default_popup": "./dist/popup/index.html"
+  },
+  "background": {
+    "service_worker": "./dist/background/index.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.xiaohongshu.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' http://localhost:3304; object-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.xiaohongshu.com/*",
+        "*://xiaohongshu.com/*"
+      ],
+      "js": [
+        "./dist/contentScripts/index.global.js"
+      ],
+      "css": [
+        "./dist/contentScripts/style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
